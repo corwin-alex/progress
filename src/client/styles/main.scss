@@ -1,0 +1,342 @@
+$color-bg-start: #eef4ff;
+$color-bg-mid: #f7f0ff;
+$color-bg-end: #fff6ed;
+$color-text-primary: #1f2a36;
+$color-header-start: #2c5cff;
+$color-header-end: #7a4dff;
+$color-white: #fff;
+$color-panel-border: #e0e7ff;
+$color-card-border: #dbe4ff;
+$color-input-border: #cfdaff;
+$color-focus: #7a4dff;
+$color-user-email: #e6ebff;
+$color-danger: #b42318;
+$color-link: #3157d6;
+$color-secondary-bg: #eef2ff;
+$color-secondary-border: #cad6ff;
+$color-secondary-text: #2e47a1;
+$radius-panel: 14px;
+$radius-card: 12px;
+$radius-control: 10px;
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 10px;
+$space-4: 12px;
+$space-5: 16px;
+$breakpoint-mobile: 768px;
+
+@mixin card-surface($radius: $radius-card) {
+  border: 1px solid $color-card-border;
+  border-radius: $radius;
+  background: linear-gradient(180deg, $color-white 0%, #f6f9ff 100%);
+  box-shadow: 0 4px 12px rgba(74, 102, 179, 0.08);
+}
+
+@mixin control-base {
+  font: inherit;
+  padding: $space-3;
+  border-radius: $radius-control;
+  border: 1px solid $color-input-border;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, $color-bg-start 0%, $color-bg-mid 50%, $color-bg-end 100%);
+  color: $color-text-primary;
+}
+
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: $space-5;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-4;
+  margin-bottom: $space-5;
+  padding: 14px $space-5;
+  border-radius: $radius-panel;
+  background: linear-gradient(90deg, $color-header-start 0%, $color-header-end 100%);
+  color: $color-white;
+  box-shadow: 0 8px 24px rgba(44, 92, 255, 0.25);
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    margin: 0;
+    font-size: 22px;
+  }
+
+  a {
+    color: $color-white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+  }
+
+  .svg-inline--fa {
+    margin-right: 4px;
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.user-email {
+  font-size: 14px;
+  color: $color-user-email;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid $color-panel-border;
+  border-radius: $radius-panel;
+  padding: $space-5;
+  margin-bottom: $space-5;
+  box-shadow: 0 8px 24px rgba(59, 83, 145, 0.08);
+  backdrop-filter: blur(2px);
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    margin-top: 0;
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    margin-top: 0;
+  }
+
+  h4 {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    margin-top: 0;
+  }
+}
+
+.card,
+.lesson-card {
+  @include card-surface;
+  padding: $space-4;
+  margin-top: $space-3;
+}
+
+.lesson-preview {
+  h4 {
+    margin: 0 0 $space-2;
+  }
+}
+
+.progress-badge {
+  margin: 0 0 $space-2;
+  display: inline-block;
+  background: $color-secondary-bg;
+  border: 1px solid $color-secondary-border;
+  color: $color-secondary-text;
+  border-radius: 999px;
+  padding: $space-1 10px;
+  font-size: 13px;
+}
+
+.notes-editor {
+  margin: $space-3 0;
+}
+
+.notes-input-row,
+.form-grid {
+  display: grid;
+  gap: $space-2;
+}
+
+.notes-input-row {
+  grid-template-columns: 1fr auto;
+}
+
+.notes-list {
+  margin: $space-2 0 0;
+  padding-left: 18px;
+
+  li {
+    margin-bottom: $space-1;
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+
+    .svg-inline--fa {
+      flex-shrink: 0;
+    }
+  }
+}
+
+.form-grid {
+  grid-template-columns: 1fr auto;
+}
+
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-5;
+}
+
+.auth-panel {
+  width: min(420px, 100%);
+}
+
+.auth-form {
+  display: grid;
+  gap: $space-3;
+}
+
+.field-label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #33415c;
+
+  .svg-inline--fa {
+    margin-right: 6px;
+    color: $color-header-start;
+  }
+}
+
+.span-two {
+  grid-column: 1 / -1;
+}
+
+input,
+textarea,
+button {
+  @include control-base;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: linear-gradient(90deg, $color-header-start 0%, $color-header-end 100%);
+  color: $color-white;
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(56, 81, 160, 0.25);
+  }
+
+  &.secondary {
+    background: $color-secondary-bg;
+    color: $color-secondary-text;
+    border: 1px solid $color-secondary-border;
+  }
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: $color-focus;
+  box-shadow: 0 0 0 3px rgba(122, 77, 255, 0.15);
+}
+
+.actions {
+  display: flex;
+  gap: $space-2;
+  margin-top: $space-2;
+  flex-wrap: wrap;
+}
+
+.module-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-2;
+}
+
+.text-button {
+  margin-top: $space-3;
+  border: none;
+  background: transparent;
+  color: $color-link;
+  padding: 0;
+  box-shadow: none;
+
+  &:hover {
+    transform: none;
+    box-shadow: none;
+    text-decoration: underline;
+  }
+}
+
+.error-text {
+  margin: 0;
+  color: $color-danger;
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .app {
+    padding: $space-4;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .form-grid,
+  .form-grid.lesson-inline,
+  .notes-input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .span-two {
+    grid-column: auto;
+  }
+
+  .card {
+    display: grid;
+    gap: $space-3;
+  }
+
+  .module-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .actions {
+    button {
+      width: auto;
+      flex: 1 1 45%;
+    }
+  }
+}
